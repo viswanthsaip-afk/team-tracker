@@ -1,0 +1,20 @@
+{
+  "name": "team-tracker",
+  "version": "1.0.0",
+  "description": "Task tracker for up to 5 members with WhatsApp reminders",
+  "main": "lib/app.js",
+  "scripts": {
+    "dev": "node dev.js",
+    "start": "node dev.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
