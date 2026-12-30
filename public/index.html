@@ -91,7 +91,7 @@ async function api(path, opts = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== '/login') { logoutLocal(); throw new Error(data.error || 'Please log in'); }
-  if (!res.ok) throw new Error(data.error || 'Something went wrong');
+  if (!res.ok) throw new Error(data.error || `Server error ${res.status}`);
   return data;
 }
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
@@ -132,7 +132,12 @@ async function loadTasks() {
   state.tasks = r.tasks; state.today = r.today;
 }
 async function boot() {
-  state.status = await api('/status');
+  try { state.status = await api('/status'); }
+  catch (e) {
+    $('#app').innerHTML = `<div class="auth card"><h2>Can't reach the server</h2>
+      <p>${esc(e.message)}</p><p>Check the Vercel logs and environment variables, then reload this page.</p></div>`;
+    return;
+  }
   if (!state.token) return render();
   try {
     state.me = await api('/me');
